@@ -1,0 +1,16 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design tokens */
+:root {
+  --radius: 18px;
+}
+
+.container-xxl { @apply max-w-7xl mx-auto px-4; }
+
+.card { @apply bg-white rounded-2xl shadow-sm ring-1 ring-zinc-100 p-5; }
+
+.badge { @apply inline-flex items-center gap-1 px-2.5 py-0.5 text-xs rounded-full bg-zinc-100; }
+
+.skeleton { @apply animate-pulse bg-zinc-200 rounded-md; }

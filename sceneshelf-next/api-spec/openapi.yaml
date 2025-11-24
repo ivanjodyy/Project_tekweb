@@ -1,0 +1,44 @@
+openapi: 3.0.3
+info:
+  title: SceneShelf Next API
+  version: 0.1.0
+servers:
+  - url: http://localhost:8000/api
+paths:
+  /films:
+    get:
+      summary: Cari & list film
+      parameters:
+        - in: query
+          name: q
+          schema: { type: string }
+        - in: query
+          name: genre
+          schema: { type: string }
+        - in: query
+          name: year
+          schema: { type: integer }
+      responses:
+        '200':
+          description: OK
+  /lists:
+    post:
+      summary: Buat daftar kurasi
+      responses: { '201': { description: Created } }
+  /lists/{id}/items:
+    post:
+      summary: Tambah film ke daftar
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      responses: { '201': { description: Created } }
+  /microreviews:
+    post:
+      summary: Kirim ulasan mikro (<=280 karakter)
+      responses: { '201': { description: Created } }
+  /feed:
+    get:
+      summary: Feed aktivitas teman (list baru, ulasan mikro, rating)
+      responses: { '200': { description: OK } }
